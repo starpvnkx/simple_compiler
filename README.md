@@ -9,7 +9,9 @@ SIMPLE has integer variables, `PRINT`/`PRINTNL`, `IF`/`IFELSE` conditionals and
 The plan for that work is in [`ROADMAP.md`](ROADMAP.md).
 
 > **Status:** the base interpreter works and passes its regression tests
-> (milestone M0). Array support is still in progress.
+> (milestone M0). Array syntax is parsed (milestone M1) but array statements
+> do not run yet: declarations and assignments do nothing and every element
+> reads as `0` until milestone M2.
 
 ## Requirements
 
@@ -76,6 +78,13 @@ This runs every program in `tests/` and checks its output and exit code:
 Each test is a `name.simple` program with a `name.expected` file holding its
 exact expected output. Error tests may also have a `name.expected_err` file.
 
+`tests/drafts/` holds the array programs t01 to t09 before they have expected
+output. `make test` does not run them; check that they parse with:
+
+```sh
+make parse-check
+```
+
 ## Language at a glance
 
 | Statement | Example |
@@ -87,16 +96,22 @@ exact expected output. Error tests may also have a `name.expected_err` file.
 | Repeat N times | `REPEATN 3 PRINT "*";` |
 | Repeat while | `REPEATIF x < 10 SET x x + 1;` |
 | Block | `{ PRINT 1; PRINT 2; }` |
+| Array declaration *(parsed, runs from M2)* | `ARRAY a[5];` |
+| Element assignment *(parsed, runs from M2)* | `SET a[i + 1] 10;` |
 
 Operators: `+ - * / %`, `< > =`, `AND OR NOT`. There is no unary minus, so
-write `0 - 1` for `-1`.
+write `0 - 1` for `-1`. Array elements (`a[i]`) can be used anywhere an
+expression is allowed.
+
+Things the language does **not** have: parentheses (the lexer silently drops
+`(` and `)`), comments, and digits or `_` in names (names are letters only).
 
 ## Repository layout
 
 ```
 src/        Interpreter source: lexer.l, parser.y, expr.[ch], stmt.[ch], table.[ch]
 tests/      Test programs and expected output
-scripts/    run_tests.sh, the test runner used by `make test`
+scripts/    run_tests.sh (used by `make test`), parse_check.sh (used by `make parse-check`)
 docs/       Course PDFs and MODIFICATIONS.md (changes to the base code)
 ROADMAP.md  Specification and schedule for the array extension
 CHANGELOG.md  Record of every change to the repository

@@ -471,12 +471,12 @@ Nov 23  24  25  26  27  28  29  30
 
 ### M1: Front end (Tue Nov 24)
 
-- [ ] Lexer: `ARRAY` (before `VNAME`), `[`, `]`
-- [ ] `expr.h`: `EXPR_ARRAY_ACCESS` + `expr_create_array_access`
-- [ ] `stmt.h`: `STMT_ARRAY_DECL`, `STMT_ARRAY_SET`
-- [ ] `parser.y`: tokens + the 3 rules from §3.2
-- [ ] Check that Bison reports **0 conflicts**
-- [ ] Temporary: `execute_stmt` ignores the new kinds so programs parse without crashing
+- [x] Lexer: `ARRAY` (before `VNAME`), `[`, `]`
+- [x] `expr.h`: `EXPR_ARRAY_ACCESS` + `expr_create_array_access`
+- [x] `stmt.h`: `STMT_ARRAY_DECL`, `STMT_ARRAY_SET`
+- [x] `parser.y`: tokens + the 3 rules from §3.2
+- [x] Check that Bison reports **0 conflicts**
+- [x] Temporary: `execute_stmt` ignores the new kinds so programs parse without crashing
 
 **DoD:** all t01 to t09 drafts **parse** without `syntax error`, Bison reports 0 conflicts, and baseline tests still pass.
 
