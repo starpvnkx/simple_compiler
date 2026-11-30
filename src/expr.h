@@ -19,7 +19,8 @@ typedef enum {
   EXPR_NOT,
   EXPR_VNAME,
   EXPR_NUMBER,
-  EXPR_STR
+  EXPR_STR,
+  EXPR_ARRAY_ACCESS   /* vname[left]: vname = array name, left = index */
 } expr_t;
 
 struct expr {
@@ -47,6 +48,12 @@ struct expr * expr_create_str_value(
 
 struct expr * expr_create_vname(
   char* value
+);
+
+/* Element access NAME[index]. */
+struct expr * expr_create_array_access(
+  char* name,
+  struct expr *index
 );
 
 int expr_evaluate(struct expr* e);

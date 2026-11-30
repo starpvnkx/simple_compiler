@@ -55,6 +55,9 @@ int execute_stmt(struct stmt *s) {
 
   } else if (s->kind == STMT_PRINTNL) {
     print_expr(s->var, 1);
+
+  } else if (s->kind == STMT_ARRAY_DECL || s->kind == STMT_ARRAY_SET) {
+    /* M1 stub: array statements parse but do nothing yet (see M2). */
   }
 
   return execute_stmt(s->next);

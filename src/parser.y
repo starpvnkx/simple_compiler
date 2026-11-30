@@ -17,6 +17,7 @@ struct stmt * parser_result = 0;
        LESS GREATER EQUAL AND OR NOT
        LBRACE RBRACE SEMI
        SET IF IFELSE THEN ELSE REPEATN REPEATIF PRINT PRINTNL
+       ARRAY LBRACKET RBRACKET
 
 /********* Types of pseudovariables $$, $1,... *********/
 %union {
@@ -50,6 +51,14 @@ S: REPEATIF EXPR S { $$ = stmt_create(STMT_REPEATIF, 0, $2, $3, 0, 0, 0); }
 S: PRINT EXPR SEMI { $$ = stmt_create(STMT_PRINT, $2, 0, 0, 0, 0, 0); }
 S: PRINTNL EXPR SEMI { $$ = stmt_create(STMT_PRINTNL, $2, 0, 0, 0, 0, 0); }
 S: LBRACE LS RBRACE { $$ = stmt_create(STMT_BLOCK, 0, 0, 0, 0, $2, 0); }
+/* Arrays. After VNAME, a '[' lookahead always means shift: no EXPR starts
+   with '[' and no rule has EXPR directly followed by '[', so no conflicts. */
+S: ARRAY VNAME LBRACKET NUMBER RBRACKET SEMI
+   { $$ = stmt_create(STMT_ARRAY_DECL, expr_create_vname($2),
+                      expr_create_int_value($4), 0, 0, 0, 0); }
+S: SET VNAME LBRACKET EXPR RBRACKET EXPR SEMI
+   { $$ = stmt_create(STMT_ARRAY_SET, expr_create_array_access($2, $4),
+                      $6, 0, 0, 0, 0); }
 EXPR: EXPR PLUS EXPR { $$ = expr_create(EXPR_ADD, $1, $3); }
 EXPR: EXPR MINUS EXPR { $$ = expr_create(EXPR_SUB, $1, $3); }
 EXPR: EXPR TIMES EXPR { $$ = expr_create(EXPR_MULTIPLY, $1, $3); }
@@ -62,6 +71,7 @@ EXPR: EXPR AND EXPR { $$ = expr_create(EXPR_AND, $1, $3); }
 EXPR: EXPR OR EXPR { $$ = expr_create(EXPR_OR, $1, $3); }
 EXPR: NOT EXPR { $$ = expr_create(EXPR_NOT, $2, 0); }
 EXPR: VARNAME { $$ = $1; }
+EXPR: VNAME LBRACKET EXPR RBRACKET { $$ = expr_create_array_access($1, $3); }
 EXPR: NUMBER { $$ = expr_create_int_value($1); }
 EXPR: STRING { $$ = expr_create_str_value($1); }
 VARNAME: VNAME { $$ = expr_create_vname($1); }

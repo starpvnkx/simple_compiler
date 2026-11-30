@@ -16,6 +16,11 @@ PRINTNL                 { return PRINTNL; }
 PRINT                   { return PRINT; }
 REPEATN                 { return REPEATN; }
 REPEATIF                { return REPEATIF; }
+  /* Arrays. ARRAY must stay above the VNAME rule: on equal-length matches
+     Flex picks the first rule, so it is lexed as a keyword, not a name. */
+ARRAY                   { return ARRAY; }
+"["                     { return LBRACKET; }
+"]"                     { return RBRACKET; }
 [+]                     { return PLUS; }
 [-]                     { return MINUS; }
 [*]                     { return TIMES; }

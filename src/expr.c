@@ -35,6 +35,12 @@ struct expr* expr_create_vname(char* value) {
   return e;
 }
 
+struct expr* expr_create_array_access(char* name, struct expr *index) {
+  struct expr *e = expr_create(EXPR_ARRAY_ACCESS, index, 0);
+  e->vname = strdup(name);
+  return e;
+}
+
 int expr_evaluate(struct expr* e) {
   if (!e) return 0;
   int l = expr_evaluate(e->left);
@@ -76,6 +82,10 @@ int expr_evaluate(struct expr* e) {
       }
     }
     case EXPR_STR: break;
+    case EXPR_ARRAY_ACCESS:
+      /* M1 stub: parsed but not evaluated yet. The real lookup
+         (get_array_element with bounds checks) arrives in M2/M3. */
+      return 0;
   }
   return 0;
 }

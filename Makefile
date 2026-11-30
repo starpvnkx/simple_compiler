@@ -2,6 +2,7 @@
 #
 #   make            build ./simple
 #   make test       build, then run every test under tests/
+#   make parse-check  build, then check that tests/drafts/*.simple parse
 #   make run FILE=path/to/program.simple
 #   make clean      remove build/ and the binary
 
@@ -23,7 +24,7 @@ OBJS    := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(C_SRCS)) \
            $(GEN_C:.c=.o)
 HEADERS := $(wildcard $(SRC_DIR)/*.h) $(BUILD_DIR)/parser.tab.h
 
-.PHONY: all test run clean
+.PHONY: all test parse-check run clean
 
 all: $(BIN)
 
@@ -35,7 +36,7 @@ $(BUILD_DIR):
 
 # Bison produces both the parser and the token header used by the lexer.
 $(BUILD_DIR)/parser.tab.c $(BUILD_DIR)/parser.tab.h: $(SRC_DIR)/parser.y | $(BUILD_DIR)
-	$(BISON) -d -Wall -o $(BUILD_DIR)/parser.tab.c $<
+	$(BISON) -d -Wall -Werror=conflicts-sr -Werror=conflicts-rr -o $(BUILD_DIR)/parser.tab.c $<
 
 $(BUILD_DIR)/lex.yy.c: $(SRC_DIR)/lexer.l $(BUILD_DIR)/parser.tab.h | $(BUILD_DIR)
 	$(FLEX) -o $@ $<
@@ -48,6 +49,9 @@ $(BUILD_DIR)/%.o: $(BUILD_DIR)/%.c $(HEADERS)
 
 test: $(BIN)
 	./scripts/run_tests.sh ./$(BIN)
+
+parse-check: $(BIN)
+	./scripts/parse_check.sh ./$(BIN) tests/drafts/*.simple
 
 run: $(BIN)
 	@if [ -z "$(FILE)" ]; then echo "usage: make run FILE=path/to/program.simple"; exit 2; fi

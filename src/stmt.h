@@ -15,7 +15,9 @@ typedef enum {
   STMT_REPEATIF,
   STMT_PRINT,
   STMT_PRINTNL,
-  STMT_BLOCK
+  STMT_BLOCK,
+  STMT_ARRAY_DECL,  /* ARRAY name[size]; var = EXPR_VNAME, val = EXPR_NUMBER  */
+  STMT_ARRAY_SET    /* SET name[i] e;    var = EXPR_ARRAY_ACCESS, val = e     */
 } stmt_t;
 
 struct stmt {
