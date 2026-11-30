@@ -1,0 +1,7 @@
+PRINTNL "M1: array syntax parses";
+ARRAY a[3];
+SET i 1;
+SET a[0] 5;
+SET a[i + 1] a[0] * 2;
+PRINT "a[2] = ";
+PRINTNL a[2];
