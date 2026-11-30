@@ -482,22 +482,22 @@ Nov 23  24  25  26  27  28  29  30
 
 ### M2: Runtime core (Wed Nov 25)
 
-- [ ] Extend `struct symbol` (`is_array`, `size`, `values`)
-- [ ] `declare_array` with `calloc` (zero-fill)
-- [ ] `get_array_element` / `set_array_element` (no bounds checks yet)
-- [ ] `expr_evaluate`: `EXPR_ARRAY_ACCESS` case
-- [ ] `execute_stmt`: `STMT_ARRAY_DECL`, `STMT_ARRAY_SET`
-- [ ] Write t01, t02, t03 with `.expected`
+- [x] Extend `struct symbol` (`is_array`, `size`, `values`)
+- [x] `declare_array` with `calloc` (zero-fill)
+- [x] `get_array_element` / `set_array_element` (no bounds checks yet)
+- [x] `expr_evaluate`: `EXPR_ARRAY_ACCESS` case
+- [x] `execute_stmt`: `STMT_ARRAY_DECL`, `STMT_ARRAY_SET`
+- [x] Write t01, t02, t03 with `.expected`
 
 **DoD:** t01, t02, t03 pass, and baseline still passes.
 
 ### M3: Indices & errors (Thu Nov 26)
 
-- [ ] Check variable, arithmetic, and nested indices (t04)
-- [ ] `check_array_access` helper: E1, E2, E3
-- [ ] E4 to E7 (redeclaration, name clash, invalid size, table full)
-- [ ] Send all errors to stderr with `exit(1)`, using the message formats from §5.2
-- [ ] Write t04 and e01 to e03
+- [x] Check variable, arithmetic, and nested indices (t04)
+- [x] `check_array_access` helper: E1, E2, E3
+- [x] E4 to E7 (redeclaration, name clash, invalid size, table full)
+- [x] Send all errors to stderr with `exit(1)`, using the message formats from §5.2
+- [x] Write t04 and e01 to e03
 
 **DoD:** t04 + e01 to e03 pass, and each required error (E1/E2/E3) is detected on both **read and write**.
 

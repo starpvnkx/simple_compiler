@@ -6,6 +6,63 @@ Newest entries go at the top. Each entry lists what changed and where.
 
 ## [Unreleased]
 
+### 2026-11-29: M2 Runtime core and M3 Indices & errors completed
+
+M3 builds on the array storage from M2, so both milestones are done together.
+
+#### Added
+- `src/table.h`, `src/table.c`: `struct symbol` gets `is_array`, `size` and
+  `values`. New `declare_array` (storage from `calloc`, so every element starts
+  at `0`), `get_array_element` and `set_array_element`. `MAX_ARRAY_SIZE` is 10000.
+- `src/table.c`: `check_array_access`, one helper shared by reads and writes,
+  for E1 (undeclared, or a scalar used with an index), E2 (negative index) and
+  E3 (index >= size), so both report identical messages.
+- `src/table.c`: E4 (redeclaration, including a declaration inside a loop on
+  its second pass), E5 (`ARRAY x[...]` when `x` is a scalar; `SET x ...` or
+  `x` in an expression when `x` is an array), E6 (size outside 1 to 10000).
+  E7 (table full) now goes through the new `add_symbol` helper, which also
+  starts the new array fields at zero.
+- `src/table.c`: `runtime_error(fmt, ...)`, the single function every runtime
+  error goes through (ROADMAP §4.7). It flushes stdout first, so output printed
+  before an error always comes before the message, even when stdout is a pipe.
+- `tests/valid/t01` to `t04` with `.expected` (moved from `tests/drafts/`).
+  t04's last check now stores `a[i] * a[0]` (66) instead of `a[i] + a[j]` (55,
+  which equalled the old value and so proved nothing).
+- `tests/errors/e01_undeclared` (read), `e01b_undeclared_write`,
+  `e02_negative_index` (read, variable index), `e02b_negative_index_write`
+  (arithmetic index), `e03_out_of_range` (write, index == size),
+  `e03b_out_of_range_read`, each with `.expected` and `.expected_err`.
+- `examples/m0` to `m3`: one `program.txt` per finished milestone; run
+  `../../simple` inside the folder.
+
+#### Changed
+- `src/expr.c`: `EXPR_ARRAY_ACCESS` calls `get_array_element` (replaces the M1
+  stub). `EXPR_VNAME` rejects arrays. Division and modulo errors use
+  `runtime_error`.
+- `src/stmt.c`: `STMT_ARRAY_DECL` calls `declare_array`; `STMT_ARRAY_SET`
+  evaluates the index, then the value, then calls `set_array_element`
+  (replaces the M1 stub).
+- `src/table.c`: `set_symbol` rejects arrays (E5) and uses `add_symbol`.
+  `print_table` also prints arrays.
+- `tests/valid/.gitkeep`, `tests/errors/.gitkeep`: removed, the folders now have tests.
+- `README.md`: status, array error table, `examples/`, test folder contents.
+- `ROADMAP.md`: ticked the M2 and M3 tasks.
+
+#### Verified
+- `make` from clean: no warnings, 0 grammar conflicts.
+- `make test`: 14/14 pass (4 baseline, 4 valid, 6 errors).
+- `make parse-check`: the 5 remaining drafts (t05 to t09) parse; run by hand
+  they print the expected results (squares, sum 72 / max 27 / min 1, sorted
+  `3 7 7 15 19 42 88`, etc.).
+- By hand: E4 (also inside `REPEATN 2`), all three E5 forms, E6 for `0` and
+  `10001`, E7 with 31 arrays, a size-1 array, `a[9999]` in a size-10000 array,
+  a relational index `a[3 > 1]`, and a nested write `SET a[a[0] - 1] a[a[0]];`.
+  Tests for E4 to E7 are planned for M4 (e05 to e07).
+
+#### Known issues
+- `src/lexer.l`: `NUMBER` uses `atoi`, so a size such as `ARRAY a[99999999999];`
+  overflows before the size check sees it. Planned for M6 (very large sizes).
+
 ### 2026-11-29: M1 Front end completed
 
 #### Added
