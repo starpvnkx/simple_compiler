@@ -1,0 +1,6 @@
+ARRAY a[5];
+SET a[0] 1;
+PRINTNL a[0];
+SET k 0 - 1;
+PRINTNL a[k];
+PRINTNL "not reached";

@@ -1,0 +1,5 @@
+ARRAY a[5];
+SET a[2] 9;
+PRINTNL a[2];
+SET a[2 - 3] 7;
+PRINTNL "not reached";

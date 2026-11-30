@@ -15,5 +15,5 @@ PRINTNL a[n - 1];
 PRINTNL a[a[0]];
 PRINTNL a[17 % 6];
 PRINTNL a[i * 2 - 1];
-SET a[j + 2] a[i] + a[j];
+SET a[j + 2] a[i] * a[0];
 PRINTNL a[5];
