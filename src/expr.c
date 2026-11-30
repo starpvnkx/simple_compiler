@@ -50,21 +50,13 @@ int expr_evaluate(struct expr* e) {
     case EXPR_SUB: return l - r;
     case EXPR_MULTIPLY: return l * r;
     case EXPR_DIV:
-      if (r != 0)
-        return l / r;
-      else {
-        fprintf(stderr, "Runtime error: division by zero\n");
-        exit(1);
-      }
-      break;
+      if (r == 0)
+        runtime_error("division by zero");
+      return l / r;
     case EXPR_MOD:
-      if (r != 0)
-        return l % r;
-      else {
-        fprintf(stderr, "Runtime error: division by zero\n");
-        exit(1);
-      }
-      break;
+      if (r == 0)
+        runtime_error("division by zero");
+      return l % r;
     case EXPR_LESS: return l < r;
     case EXPR_GREATER: return l > r;
     case EXPR_EQUAL: return l == r;
@@ -74,18 +66,16 @@ int expr_evaluate(struct expr* e) {
     case EXPR_NUMBER: return e->ivalue;
     case EXPR_VNAME: {
       int index = find_symbol(e->vname);
-      if (index >= 0)
-        return table[index].value;
-      else {
-        fprintf(stderr, "Runtime error: unknown variable '%s'\n", e->vname);
-        exit(1);
-      }
+      if (index < 0)
+        runtime_error("unknown variable '%s'", e->vname);
+      if (table[index].is_array)
+        runtime_error("'%s' is an array, use %s[index]", e->vname, e->vname);
+      return table[index].value;
     }
     case EXPR_STR: break;
     case EXPR_ARRAY_ACCESS:
-      /* M1 stub: parsed but not evaluated yet. The real lookup
-         (get_array_element with bounds checks) arrives in M2/M3. */
-      return 0;
+      /* l is the already-evaluated index (e->left). */
+      return get_array_element(e->vname, l);
   }
   return 0;
 }
