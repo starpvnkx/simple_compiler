@@ -1,0 +1,29 @@
+ARRAY v[8];
+SET i 0;
+REPEATIF i < 8 {
+  SET v[i] i * 3 + 1;
+  SET i i + 1;
+}
+SET even 0;
+SET i 0;
+REPEATIF i < 8 {
+  IF v[i] % 2 = 0 THEN SET even even + 1;
+  SET i i + 1;
+}
+PRINT "even values: ";
+PRINTNL even;
+IFELSE v[2] > 5 AND v[3] < 20 THEN
+  PRINTNL "v[2] > 5 and v[3] < 20";
+  PRINTNL "condition false";
+IF v[0] = 1 OR v[7] = 0 THEN
+  PRINTNL "v[0] = 1 or v[7] = 0";
+IF NOT v[1] = 0 THEN
+  PRINTNL "v[1] is not 0";
+SET i 0;
+REPEATIF v[i] < 10 {
+  SET i i + 1;
+}
+PRINT "first value >= 10 at index ";
+PRINTNL i;
+REPEATN v[1] PRINT "#";
+PRINTNL "";

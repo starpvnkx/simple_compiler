@@ -1,0 +1,27 @@
+ARRAY a[5];
+ARRAY b[5];
+ARRAY c[5];
+SET i 0;
+REPEATIF i < 5 {
+  SET a[i] i * 10 + 10;
+  SET i i + 1;
+}
+SET i 0;
+REPEATIF i < 5 {
+  SET b[i] a[4 - i];
+  SET i i + 1;
+}
+SET i 0;
+REPEATIF i < 5 {
+  SET c[i] a[i] + b[i];
+  SET i i + 1;
+}
+SET i 0;
+REPEATN 5 {
+  PRINT a[i];
+  PRINT " ";
+  PRINT b[i];
+  PRINT " ";
+  PRINTNL c[i];
+  SET i i + 1;
+}
