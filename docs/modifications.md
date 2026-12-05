@@ -80,6 +80,42 @@ To keep scalar variable handling intact and decoupled, a parallel fixed-capacity
 
 ---
 
-## 5. Expression Evaluation, Statement Execution & Error Handling — *Scheduled for M3*
+## 5. Expression Evaluation (`src/expr.c`) — *Added in M3*
 
-*To be documented in Milestone 3 when `EXPR_ARRAY_ACCESS`, `EXPR_NEG`, `STMT_ARRAY_DECL`, `STMT_ARRAY_SET`, and centralized runtime bounds/declaration error checks are wired into `expr_evaluate`, `execute_stmt`, and `table.c`.*
+- **`EXPR_NEG`:** Evaluates the operand subtree in `e->left` and returns `-l`, enabling negative integer literals and negative index expressions (e.g., `-5`, `numbers[-1]`).
+- **`EXPR_ARRAY_ACCESS`:** Because `expr_evaluate` evaluates `e->left` (the index expression) before switching on `e->kind`, constant, variable, arithmetic, and nested array index expressions (e.g., `numbers[0]`, `numbers[i]`, `numbers[j + 1]`, `numbers[idx[1]]`) all reduce to an integer index `l`, which is passed to `get_array_element(e->vname, l)`.
+- **Output (`print_expr`):** Both `EXPR_ARRAY_ACCESS` and `EXPR_NEG` fall into the general expression branch, so `PRINT` and `PRINTNL` automatically evaluate and display array elements and compound expressions containing them.
+
+---
+
+## 6. Statement Execution (`src/stmt.c`) — *Added in M3*
+
+Extended `execute_stmt` with two array statement handlers:
+
+- **`STMT_ARRAY_DECL`:** Evaluates the size expression `s->val` and calls `declare_array(s->var->vname, size)`, allocating zero-initialized storage in the array table.
+- **`STMT_ARRAY_SET`:** Evaluates the index expression `s->index` and the right-hand value expression `s->val`, then calls `set_array_element(s->var->vname, idx, value)`.
+
+Because array access and assignment are standard expressions and statements in the AST, array traversal works natively inside `REPEATN`, `REPEATIF`, `IF`, `IFELSE`, and `{ ... }` blocks.
+
+---
+
+## 7. Runtime Bounds & Error Detection (`src/table.c`, `src/parser.y`) — *Added in M3*
+
+All runtime array errors are centralized in `src/table.c`, printing a descriptive message to `stderr` and terminating cleanly with exit code `1`:
+
+- **Declaration validation (`declare_array`):**
+  - Non-positive array size (`size <= 0`): `Error: Array '<name>' size must be positive (got <size>)`
+  - Duplicate array declaration: `Error: Array '<name>' is already declared`
+  - Array table overflow (`num_arr >= MAX_ARR`): `Error: Array limit (30) exceeded`
+- **Access & assignment validation (`validate_array_access`, shared by `get_array_element` and `set_array_element`):**
+  - Undeclared array: `Error: Undeclared array '<name>'`
+  - Negative index (`index < 0`): `Error: Negative index <idx> for array '<name>'`
+  - Out-of-bounds index (`index >= size`): `Error: Index <idx> out of bounds for array '<name>' (size <size>)`
+- **Syntax errors (`src/parser.y`):**
+  - `yyerror` reports syntax errors to `stderr` and `main()` exits with code `1` whenever `yyparse()` returns non-zero.
+
+---
+
+## 8. Test Suite & Final Rubric Verification — *Scheduled for M4 – M5*
+
+*To be finalized in Milestones 4 and 5 once the complete test suite (`tests/`) and final 100-point rubric audit are added.*

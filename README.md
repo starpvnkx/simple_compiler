@@ -2,16 +2,17 @@
 
 A lightweight C, Flex, and Bison implementation of the **SIMPLE** language interpreter (`docs/simple_language.pdf`), being incrementally extended with fixed-size integer arrays (`docs/final_project_simple.pdf`).
 
-## Current Status — Milestone 2 (M2)
+## Current Status — Milestone 3 (M3)
 
-Baseline SIMPLE interpreter extended with **array grammar, AST structures, and zero-initialized array storage**:
+Full **SIMPLE** interpreter with working **fixed-size integer arrays** and runtime error detection:
 - All baseline SIMPLE statements and expressions (`SET`, `IF`, `IFELSE`, `REPEATN`, `REPEATIF`, `PRINT`, `PRINTNL`, `{ ... }` blocks)
 - Optional CLI input file argument (`./simple <file>`, defaulting to `program.txt`)
-- Array lexer tokens (`ARRAY`, `[`, `]`) and conflict-free Bison grammar rules for array declarations (`ARRAY name[size];`), element assignments (`SET name[expr] expr;`), element access (`name[expr]`), and unary minus (`-expr`)
-- Expression & statement AST nodes (`STMT_ARRAY_DECL`, `STMT_ARRAY_SET`, `EXPR_ARRAY_ACCESS`, `EXPR_NEG`)
-- Parallel zero-initialized integer array symbol table (`src/table.h`, `src/table.c`)
+- Array declarations with automatic zero-initialization (`ARRAY numbers[5];`)
+- Array element assignment and access with constant, variable, arithmetic, negative, and nested expression indices (`SET numbers[i + 1] val;`, `PRINTNL numbers[idx[1]];`)
+- Array traversal using `REPEATN`, `REPEATIF`, `IF`, and `IFELSE`
+- Centralized runtime error detection (exit code `1` with descriptive `stderr` messages) for undeclared arrays, negative indices, out-of-bounds indices (`index >= size`), non-positive declaration sizes, duplicate declarations, and array table overflow
 
-*Runtime execution of array statements/expressions and full bounds error detection are scheduled for Milestone 3 (M3).*
+*Full test suite (`tests/`) and final rubric audit are scheduled for Milestones 4 and 5.*
 
 ## Project Structure
 

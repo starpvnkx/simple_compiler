@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-05
+
+### Added
+- **Milestone 3 (M3) — Runtime Execution, Expression Indices & Error Detection:**
+  - **Expression Evaluation (`src/expr.c`):** Wired `EXPR_ARRAY_ACCESS` (calling `get_array_element`) and `EXPR_NEG` (unary negation) into `expr_evaluate`, enabling constant, variable, arithmetic, negative, and nested array indices in `PRINT`/`PRINTNL`, assignments, comparisons, and loop conditions.
+  - **Statement Execution (`src/stmt.c`):** Wired `STMT_ARRAY_DECL` (`declare_array`) and `STMT_ARRAY_SET` (`set_array_element`) into `execute_stmt`.
+  - **Centralized Runtime Error Handling (`src/table.c`):** Added `validate_array_access` and declaration checks printing descriptive errors to `stderr` and exiting with code `1` for undeclared arrays, negative indices, out-of-bounds indices (`index >= size`), non-positive array sizes, duplicate declarations, and array table overflow.
+  - **Documentation (`docs/modifications.md`, `README.md`):** Documented M3 expression evaluation, statement execution, and runtime error checks.
+
 ## [0.2.0] - 2026-12-03
 
 ### Added
