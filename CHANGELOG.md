@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-03
+
+### Added
+- **Milestone 2 (M2) — Array Grammar, AST Structures & Zero-Initialized Storage:**
+  - **Lexer (`src/lexer.l`):** Added `ARRAY`, `LBRACKET` (`[`), and `RBRACKET` (`]`) tokens.
+  - **Parser (`src/parser.y`):** Added conflict-free grammar rules for array declarations (`ARRAY name[size];`), array element assignments (`SET name[expr] expr;`), array element access (`name[expr]`), and unary minus (`-expr`), plus `free_arrays()` cleanup on exit.
+  - **AST (`src/expr.h`, `src/expr.c`, `src/stmt.h`, `src/stmt.c`):** Added `EXPR_ARRAY_ACCESS`, `EXPR_NEG`, `expr_create_array_access`, `STMT_ARRAY_DECL`, `STMT_ARRAY_SET`, `struct stmt.index`, and `stmt_create_array_set`.
+  - **Storage (`src/table.h`, `src/table.c`):** Added parallel `struct array_symbol arrays[MAX_ARR]` table with `find_array`, zero-initialized `declare_array` (via `calloc`), `get_array_element`, `set_array_element`, and `free_arrays`.
+  - **Documentation (`docs/modifications.md`):** Started incremental component-by-component modification report covering the M2 lexer, parser, AST, and array storage changes.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
