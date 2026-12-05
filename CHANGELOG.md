@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
+### Added
+- **Milestone 4 (M4) — Test Suite & Verification:**
+  - **Valid Array Tests (`tests/`):** Added `test1_decl_init.simple`, `test2_arithmetic.simple`, `test3_expr_indices.simple`, `test4_traversal_sum.simple`, and `test5_traversal_max.simple` covering declaration/zero-initialization, arithmetic/relational/logical expressions, expression & nested indices, `REPEATN` traversal, and `REPEATIF`/`IF`/`IFELSE` traversal.
+  - **Error Detection Tests (`tests/`):** Added `test_errors.simple`, `err_undeclared.simple`, `err_negative.simple`, and `err_oob.simple` verifying undeclared array access, negative indices, and out-of-bounds (`index >= size`) detection.
+  - **Documentation (`docs/modifications.md`, `README.md`):** Documented all 9 test programs and added test execution commands.
+
 ## [0.3.0] - 2026-12-05
 
 ### Added

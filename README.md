@@ -2,17 +2,18 @@
 
 A lightweight C, Flex, and Bison implementation of the **SIMPLE** language interpreter (`docs/simple_language.pdf`), being incrementally extended with fixed-size integer arrays (`docs/final_project_simple.pdf`).
 
-## Current Status — Milestone 3 (M3)
+## Current Status — Milestone 4 (M4)
 
-Full **SIMPLE** interpreter with working **fixed-size integer arrays** and runtime error detection:
+Complete **SIMPLE** interpreter with fixed-size integer arrays, runtime error detection, and full normal + error test suite:
 - All baseline SIMPLE statements and expressions (`SET`, `IF`, `IFELSE`, `REPEATN`, `REPEATIF`, `PRINT`, `PRINTNL`, `{ ... }` blocks)
 - Optional CLI input file argument (`./simple <file>`, defaulting to `program.txt`)
 - Array declarations with automatic zero-initialization (`ARRAY numbers[5];`)
 - Array element assignment and access with constant, variable, arithmetic, negative, and nested expression indices (`SET numbers[i + 1] val;`, `PRINTNL numbers[idx[1]];`)
 - Array traversal using `REPEATN`, `REPEATIF`, `IF`, and `IFELSE`
 - Centralized runtime error detection (exit code `1` with descriptive `stderr` messages) for undeclared arrays, negative indices, out-of-bounds indices (`index >= size`), non-positive declaration sizes, duplicate declarations, and array table overflow
+- Verified test suite in `tests/` (5 valid programs + 4 error programs)
 
-*Full test suite (`tests/`) and final rubric audit are scheduled for Milestones 4 and 5.*
+*Final rubric audit and `1.0.0` release polish are scheduled for Milestone 5 (M5).*
 
 ## Project Structure
 
@@ -28,6 +29,16 @@ Full **SIMPLE** interpreter with working **fixed-size integer arrays** and runti
 │   ├── expr.h / expr.c            # Expression AST & evaluator
 │   ├── stmt.h / stmt.c            # Statement AST & executor
 │   └── table.h / table.c          # Scalar & integer array symbol tables
+├── tests/
+│   ├── test1_decl_init.simple     # Declaration, zero-init, basic SET & PRINT
+│   ├── test2_arithmetic.simple    # Arithmetic, relational & logical expressions
+│   ├── test3_expr_indices.simple  # Constant, variable, arithmetic & nested indices
+│   ├── test4_traversal_sum.simple # REPEATN traversal (populate, print, sum, avg)
+│   ├── test5_traversal_max.simple # REPEATIF + IF/IFELSE traversal (max, min, counts)
+│   ├── test_errors.simple         # Combined invalid array access demo
+│   ├── err_undeclared.simple      # Undeclared array error
+│   ├── err_negative.simple        # Negative index error
+│   └── err_oob.simple             # Out-of-bounds index error
 ├── .gitignore
 ├── CHANGELOG.md
 ├── LICENSE
@@ -48,7 +59,21 @@ gcc -Wall -Wextra -Isrc src/parser.tab.c src/lex.yy.c src/expr.c src/stmt.c src/
 ## Running a Program
 
 ```bash
-./simple program.txt
+./simple tests/test1_decl_init.simple
+```
+
+Run all valid and error tests directly:
+
+```bash
+# Valid tests (expected exit code 0)
+for f in tests/test1_decl_init.simple tests/test2_arithmetic.simple tests/test3_expr_indices.simple tests/test4_traversal_sum.simple tests/test5_traversal_max.simple; do
+    ./simple "$f"
+done
+
+# Error tests (expected exit code 1 with descriptive stderr error)
+for f in tests/test_errors.simple tests/err_undeclared.simple tests/err_negative.simple tests/err_oob.simple; do
+    ./simple "$f"
+done
 ```
 
 ## Documentation

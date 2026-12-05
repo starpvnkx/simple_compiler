@@ -116,6 +116,29 @@ All runtime array errors are centralized in `src/table.c`, printing a descriptiv
 
 ---
 
-## 8. Test Suite & Final Rubric Verification — *Scheduled for M4 – M5*
+## 8. Test Suite & Verification (`tests/`) — *Added in M4*
 
-*To be finalized in Milestones 4 and 5 once the complete test suite (`tests/`) and final 100-point rubric audit are added.*
+To satisfy Deliverables 3 & 4 of `docs/final_project_simple.pdf`, 9 test programs were added under `tests/` and verified against a clean zero-warning build:
+
+### Valid Array Test Programs (all exit `0`)
+| File | Coverage |
+| :--- | :--- |
+| `tests/test1_decl_init.simple` | Multiple array declarations, automatic zero-initialization, basic `SET` (including negative values) & `PRINT`/`PRINTNL` |
+| `tests/test2_arithmetic.simple` | Array elements in arithmetic (`+`, `-`, `*`, `/`, `%`), relational (`>`, `<`, `=`), and logical (`AND`) expressions + `IF`/`IFELSE` |
+| `tests/test3_expr_indices.simple` | Constant (`numbers[0]`), variable (`numbers[i]`), arithmetic (`numbers[j * 2 + 1]`), and nested array indices (`numbers[idx[1]]`, `numbers[idx[0] + 1]`) |
+| `tests/test4_traversal_sum.simple` | Array traversal with `REPEATN` to populate, print, sum (`210`), and compute integer average (`35`) |
+| `tests/test5_traversal_max.simple` | Array traversal with `REPEATIF` and `IF`/`IFELSE` to find max (`42`), min (`-3`), even count (`4`), and odd count (`3`) |
+
+### Invalid Access Error Test Programs (all exit `1` with descriptive `stderr` messages)
+| File | Error Condition Tested |
+| :--- | :--- |
+| `tests/test_errors.simple` | Combined invalid access demo triggering computed out-of-bounds index `numbers[i + 3]` |
+| `tests/err_undeclared.simple` | Reading an undeclared array (`ghost[0]`) |
+| `tests/err_negative.simple` | Reading with a negative index (`numbers[-1]`) |
+| `tests/err_oob.simple` | Accessing valid upper bound `numbers[4]` followed by out-of-bounds `numbers[5]` |
+
+---
+
+## 9. Final Rubric Audit & Release — *Scheduled for M5*
+
+*Final documentation polish, `1.0.0` changelog release, and 100-point rubric verification are scheduled for Milestone 5.*
