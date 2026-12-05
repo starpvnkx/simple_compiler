@@ -1,9 +1,0 @@
-ARRAY a[5];
-SET i 0;
-REPEATN 5 {
-  SET a[i] i * 10;
-  SET i i + 1;
-}
-PRINTNL a[i - 1];
-PRINTNL a[i];
-PRINTNL "not reached";

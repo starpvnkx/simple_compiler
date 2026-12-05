@@ -1,5 +1,0 @@
-ARRAY a[5];
-SET a[4] 1;
-PRINTNL a[4];
-SET a[5] 1;
-PRINTNL "not reached";

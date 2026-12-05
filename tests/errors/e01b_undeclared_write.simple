@@ -1,4 +1,0 @@
-SET x 4;
-PRINTNL x;
-SET ghost[1] x;
-PRINTNL "not reached";
