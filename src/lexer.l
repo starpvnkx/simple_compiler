@@ -9,6 +9,7 @@
 %option noinput
 
 %%
+ARRAY                 { return ARRAY; }
 IF                    { return IF; }
 IFELSE                { return IFELSE; }
 SET                   { return SET; }
@@ -28,6 +29,8 @@ REPEATIF              { return REPEATIF; }
 [=]                   { return EQUAL; }
 [{]                   { return LBRACE; }
 [}]                   { return RBRACE; }
+[\[]                  { return LBRACKET; }
+[\]]                  { return RBRACKET; }
 [;]                   { return SEMI; }
 [oO][rR]              { return OR; }
 [aA][nN][dD]          { return AND; }

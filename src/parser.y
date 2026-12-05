@@ -15,8 +15,8 @@ struct stmt *parser_result = 0;
 
 %token PLUS MINUS TIMES DIVIDE MODULE
        LESS GREATER EQUAL AND OR NOT
-       LBRACE RBRACE SEMI
-       SET IF IFELSE THEN ELSE REPEATN REPEATIF PRINT PRINTNL
+       LBRACE RBRACE LBRACKET RBRACKET SEMI
+       ARRAY SET IF IFELSE THEN ELSE REPEATN REPEATIF PRINT PRINTNL
 
 /********* Types of pseudovariables $$, $1,... **********/
 %union {
@@ -36,7 +36,7 @@ struct stmt *parser_result = 0;
 %nonassoc LESS GREATER EQUAL
 %left PLUS MINUS
 %left TIMES DIVIDE MODULE
-%right NOT
+%right NOT UMINUS
 
 %%
 P: LS YYEOF { parser_result = $1; }
@@ -44,8 +44,12 @@ P: LS YYEOF { parser_result = $1; }
 LS: S LS            { $$ = $1; $1->next = $2; }
   | /* epsilon */   { $$ = 0; }
 
-S: SET VARNAME EXPR SEMI
+S: ARRAY VARNAME LBRACKET NUMBER RBRACKET SEMI
+       { $$ = stmt_create(STMT_ARRAY_DECL, $2, expr_create_int_value($4), 0, 0, 0, 0); }
+ | SET VARNAME EXPR SEMI
        { $$ = stmt_create(STMT_SET, $2, $3, 0, 0, 0, 0); }
+ | SET VARNAME LBRACKET EXPR RBRACKET EXPR SEMI
+       { $$ = stmt_create_array_set($2, $4, $6); }
  | IFELSE EXPR THEN S S
        { $$ = stmt_create(STMT_IFELSE, 0, $2, $4, $5, 0, 0); }
  | IF EXPR THEN S
@@ -71,10 +75,12 @@ EXPR: EXPR PLUS EXPR      { $$ = expr_create(EXPR_ADD, $1, $3); }
     | EXPR GREATER EXPR   { $$ = expr_create(EXPR_GREATER, $1, $3); }
     | EXPR AND EXPR       { $$ = expr_create(EXPR_AND, $1, $3); }
     | EXPR OR EXPR        { $$ = expr_create(EXPR_OR, $1, $3); }
-    | NOT EXPR            { $$ = expr_create(EXPR_NOT, $2, 0); }
-    | VARNAME             { $$ = $1; }
-    | NUMBER              { $$ = expr_create_int_value($1); }
-    | STRING              { $$ = expr_create_str_value($1); }
+    | NOT EXPR                        { $$ = expr_create(EXPR_NOT, $2, 0); }
+    | MINUS EXPR %prec UMINUS         { $$ = expr_create(EXPR_NEG, $2, 0); }
+    | VNAME LBRACKET EXPR RBRACKET    { $$ = expr_create_array_access($1, $3); }
+    | VARNAME                         { $$ = $1; }
+    | NUMBER                          { $$ = expr_create_int_value($1); }
+    | STRING                          { $$ = expr_create_str_value($1); }
 
 VARNAME: VNAME { $$ = expr_create_vname($1); }
 %%
@@ -93,6 +99,7 @@ int main(int argc, char *argv[]) {
     }
 
     fclose(yyin);
+    free_arrays();
     return parse_status == 0 ? 0 : 1;
 }
 
