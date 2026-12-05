@@ -47,8 +47,17 @@ int find_array(const char *aname) {
 }
 
 void declare_array(const char *aname, int size) {
-    if (size <= 0 || num_arr >= MAX_ARR || find_array(aname) >= 0) {
-        return;
+    if (size <= 0) {
+        fprintf(stderr, "Error: Array '%s' size must be positive (got %d)\n", aname, size);
+        exit(1);
+    }
+    if (find_array(aname) >= 0) {
+        fprintf(stderr, "Error: Array '%s' is already declared\n", aname);
+        exit(1);
+    }
+    if (num_arr >= MAX_ARR) {
+        fprintf(stderr, "Error: Array limit (%d) exceeded\n", MAX_ARR);
+        exit(1);
     }
 
     int *values = calloc((size_t)size, sizeof(int));
@@ -63,19 +72,31 @@ void declare_array(const char *aname, int size) {
     num_arr++;
 }
 
-int get_array_element(const char *aname, int index) {
+static int validate_array_access(const char *aname, int index) {
     int pos = find_array(aname);
-    if (pos < 0 || index < 0 || index >= arrays[pos].size) {
-        return 0;
+    if (pos < 0) {
+        fprintf(stderr, "Error: Undeclared array '%s'\n", aname);
+        exit(1);
     }
+    if (index < 0) {
+        fprintf(stderr, "Error: Negative index %d for array '%s'\n", index, aname);
+        exit(1);
+    }
+    if (index >= arrays[pos].size) {
+        fprintf(stderr, "Error: Index %d out of bounds for array '%s' (size %d)\n",
+                index, aname, arrays[pos].size);
+        exit(1);
+    }
+    return pos;
+}
+
+int get_array_element(const char *aname, int index) {
+    int pos = validate_array_access(aname, index);
     return arrays[pos].values[index];
 }
 
 void set_array_element(const char *aname, int index, int value) {
-    int pos = find_array(aname);
-    if (pos < 0 || index < 0 || index >= arrays[pos].size) {
-        return;
-    }
+    int pos = validate_array_access(aname, index);
     arrays[pos].values[index] = value;
 }
 
