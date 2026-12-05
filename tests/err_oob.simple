@@ -1,0 +1,6 @@
+PRINTNL "=== Error Test: Index Out of Bounds (>= size) ===";
+ARRAY numbers[5];
+SET numbers[4] 99;
+PRINT "Valid last element numbers[4] = ";
+PRINTNL numbers[4];
+PRINTNL numbers[5];

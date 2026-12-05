@@ -1,0 +1,4 @@
+PRINTNL "=== Error Test: Negative Index ===";
+ARRAY numbers[5];
+SET numbers[0] 10;
+PRINTNL numbers[-1];

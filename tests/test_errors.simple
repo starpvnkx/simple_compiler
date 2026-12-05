@@ -1,0 +1,13 @@
+PRINTNL "=== Combined Error Detection Demo ===";
+
+ARRAY numbers[5];
+SET numbers[0] 10;
+PRINT "Valid access numbers[0] = ";
+PRINTNL numbers[0];
+
+SET i 2;
+PRINTNL "Triggering out-of-bounds access with expression index numbers[i + 3]:";
+PRINTNL numbers[i + 3];
+
+PRINTNL numbers[-1];
+PRINTNL undeclared[0];

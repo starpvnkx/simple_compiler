@@ -1,0 +1,2 @@
+PRINTNL "=== Error Test: Undeclared Array Access ===";
+PRINTNL ghost[0];
