@@ -36,6 +36,12 @@ struct expr *expr_create_vname(char *value) {
     return e;
 }
 
+struct expr *expr_create_array_access(char *name, struct expr *index) {
+    struct expr *e = expr_create(EXPR_ARRAY_ACCESS, index, 0);
+    e->vname = strdup(name);
+    return e;
+}
+
 int expr_evaluate(struct expr *e) {
     if (!e) return 0;
 
@@ -77,6 +83,8 @@ int expr_evaluate(struct expr *e) {
             }
         }
         case EXPR_STR:
+        case EXPR_NEG:
+        case EXPR_ARRAY_ACCESS:
             return 0;
     }
     return 0;

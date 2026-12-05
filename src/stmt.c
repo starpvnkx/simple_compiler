@@ -18,11 +18,22 @@ struct stmt *stmt_create(
     }
     s->kind = kind;
     s->var = var;
+    s->index = NULL;
     s->val = val;
     s->s_if = s_if;
     s->s_else = s_else;
     s->s_body = s_body;
     s->next = next;
+    return s;
+}
+
+struct stmt *stmt_create_array_set(
+    struct expr *var,
+    struct expr *index,
+    struct expr *val
+) {
+    struct stmt *s = stmt_create(STMT_ARRAY_SET, var, val, 0, 0, 0, 0);
+    s->index = index;
     return s;
 }
 
