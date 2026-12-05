@@ -1,0 +1,30 @@
+PRINTNL "=== Test 1: Array Declaration, Zero-Initialization, and Basic Assignment ===";
+
+ARRAY numbers[5];
+ARRAY scores[3];
+
+PRINT "Initial numbers[0]: ";
+PRINTNL numbers[0];
+PRINT "Initial numbers[4]: ";
+PRINTNL numbers[4];
+PRINT "Initial scores[2]: ";
+PRINTNL scores[2];
+
+SET numbers[0] 10;
+SET numbers[1] 20;
+SET numbers[2] 30;
+SET scores[0] 100;
+SET scores[1] -5;
+
+PRINT "Updated numbers[0]: ";
+PRINTNL numbers[0];
+PRINT "Updated numbers[1]: ";
+PRINTNL numbers[1];
+PRINT "Updated numbers[2]: ";
+PRINTNL numbers[2];
+PRINT "Untouched numbers[3]: ";
+PRINTNL numbers[3];
+PRINT "Updated scores[0]: ";
+PRINTNL scores[0];
+PRINT "Updated scores[1]: ";
+PRINTNL scores[1];

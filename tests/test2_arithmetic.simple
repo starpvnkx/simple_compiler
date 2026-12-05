@@ -1,0 +1,33 @@
+PRINTNL "=== Test 2: Array Elements in Arithmetic and Relational Expressions ===";
+
+ARRAY values[4];
+SET values[0] 10;
+SET values[1] 25;
+SET values[2] 5;
+SET values[3] 3;
+
+PRINT "values[0] + values[1] = ";
+PRINTNL values[0] + values[1];
+
+PRINT "values[1] - values[0] = ";
+PRINTNL values[1] - values[0];
+
+PRINT "values[0] * values[3] = ";
+PRINTNL values[0] * values[3];
+
+PRINT "values[1] / values[2] = ";
+PRINTNL values[1] / values[2];
+
+PRINT "values[1] % values[3] = ";
+PRINTNL values[1] % values[3];
+
+SET values[0] values[1] + values[2];
+PRINT "New values[0] (values[1] + values[2]) = ";
+PRINTNL values[0];
+
+IFELSE values[0] > values[1] THEN
+    PRINTNL "Comparison OK: values[0] is greater than values[1]";
+    PRINTNL "Comparison FAILED";
+
+IF values[2] = 5 AND values[3] < 10 THEN
+    PRINTNL "Logical AND OK: values[2] = 5 and values[3] < 10";

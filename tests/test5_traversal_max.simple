@@ -1,0 +1,39 @@
+PRINTNL "=== Test 5: Array Traversal with REPEATIF and Conditionals (Max, Min, Even Count) ===";
+
+ARRAY scores[7];
+SET scores[0] 14;
+SET scores[1] -3;
+SET scores[2] 42;
+SET scores[3] 7;
+SET scores[4] 0;
+SET scores[5] 28;
+SET scores[6] 19;
+
+SET maxVal scores[0];
+SET minVal scores[0];
+SET evenCount 0;
+SET oddCount 0;
+SET i 0;
+
+REPEATIF i < 7 {
+    IF scores[i] > maxVal THEN
+        SET maxVal scores[i];
+
+    IF scores[i] < minVal THEN
+        SET minVal scores[i];
+
+    IFELSE scores[i] % 2 = 0 THEN
+        SET evenCount evenCount + 1;
+        SET oddCount oddCount + 1;
+
+    SET i i + 1;
+}
+
+PRINT "Max value: ";
+PRINTNL maxVal;
+PRINT "Min value: ";
+PRINTNL minVal;
+PRINT "Even count: ";
+PRINTNL evenCount;
+PRINT "Odd count: ";
+PRINTNL oddCount;

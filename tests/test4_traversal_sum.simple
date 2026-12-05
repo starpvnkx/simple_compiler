@@ -1,0 +1,26 @@
+PRINTNL "=== Test 4: Array Traversal with REPEATN (Populate, Print, Sum) ===";
+
+ARRAY data[6];
+SET i 0;
+
+REPEATN 6 {
+    SET data[i] i * 10 + 10;
+    SET i i + 1;
+}
+
+SET i 0;
+SET sum 0;
+
+REPEATN 6 {
+    PRINT "data[";
+    PRINT i;
+    PRINT "] = ";
+    PRINTNL data[i];
+    SET sum sum + data[i];
+    SET i i + 1;
+}
+
+PRINT "Total sum: ";
+PRINTNL sum;
+PRINT "Integer average: ";
+PRINTNL sum / 6;

@@ -1,0 +1,33 @@
+PRINTNL "=== Test 3: Expression-Based Indices ===";
+
+ARRAY numbers[6];
+ARRAY idx[3];
+
+SET numbers[0] 5;
+SET i 1;
+SET numbers[i] 15;
+SET numbers[i + 1] 25;
+SET numbers[i * 3] 35;
+SET j 2;
+SET numbers[j * 2] 45;
+SET numbers[j * 2 + 1] 55;
+
+PRINT "numbers[0] (constant): ";
+PRINTNL numbers[0];
+
+PRINT "numbers[i] (variable i=1): ";
+PRINTNL numbers[i];
+
+PRINT "numbers[j + 1] (arithmetic 2+1): ";
+PRINTNL numbers[j + 1];
+
+PRINT "numbers[j * 2 + 1] (arithmetic 2*2+1): ";
+PRINTNL numbers[j * 2 + 1];
+
+SET idx[0] 2;
+SET idx[1] 4;
+PRINT "numbers[idx[1]] (nested array index): ";
+PRINTNL numbers[idx[1]];
+
+PRINT "numbers[idx[0] + 1] (nested arithmetic): ";
+PRINTNL numbers[idx[0] + 1];
