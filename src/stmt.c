@@ -43,6 +43,13 @@ int execute_stmt(struct stmt *s) {
     if (s->kind == STMT_SET) {
         int value = expr_evaluate(s->val);
         set_symbol((s->var)->vname, value);
+    } else if (s->kind == STMT_ARRAY_DECL) {
+        int size = expr_evaluate(s->val);
+        declare_array((s->var)->vname, size);
+    } else if (s->kind == STMT_ARRAY_SET) {
+        int idx = expr_evaluate(s->index);
+        int value = expr_evaluate(s->val);
+        set_array_element((s->var)->vname, idx, value);
     } else if (s->kind == STMT_IFELSE) {
         int result = expr_evaluate(s->val);
         if (result != 0)

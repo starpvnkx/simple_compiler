@@ -72,6 +72,7 @@ int expr_evaluate(struct expr *e) {
         case EXPR_AND:      return l && r;
         case EXPR_OR:       return l || r;
         case EXPR_NOT:      return !l;
+        case EXPR_NEG:      return -l;
         case EXPR_NUMBER:   return e->ivalue;
         case EXPR_VNAME: {
             int index = find_symbol(e->vname);
@@ -82,9 +83,9 @@ int expr_evaluate(struct expr *e) {
                 exit(1);
             }
         }
-        case EXPR_STR:
-        case EXPR_NEG:
         case EXPR_ARRAY_ACCESS:
+            return get_array_element(e->vname, l);
+        case EXPR_STR:
             return 0;
     }
     return 0;
