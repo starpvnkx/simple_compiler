@@ -1,0 +1,5 @@
+# Compiled binary and generated Flex/Bison files
+simple
+src/parser.tab.c
+src/parser.tab.h
+src/lex.yy.c
